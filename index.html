@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NO-ID® | HELLO SPRING / HELLO SUMMER — South Africa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Archivo Black, Space Grotesk & Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        noidYellow: '#F4F600',
+                        noidBlack: '#0A0A0A',
+                        noidOffWhite: '#F7F7F5',
+                        zaGreen: '#007A4D',
+                        zaRed: '#DE3831',
+                        zaBlue: '#002395',
+                        zaGold: '#FFB612'
+                    },
+                    fontFamily: {
+                        display: ['"Archivo Black"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    },
+                    boxShadow: {
+                        'brutal': '5px 5px 0px 0px #0A0A0A',
+                        'brutal-sm': '3px 3px 0px 0px #0A0A0A',
+                        'brutal-yellow': '5px 5px 0px 0px #F4F600',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F7F7F5;
+            color: #0A0A0A;
+            overflow-x: hidden;
+        }
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 24s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        /* CRT Static Flicker */
+        @keyframes tvStaticJitter {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-2px, 1px); }
+            50% { transform: translate(2px, -1px); }
+            75% { transform: translate(-1px, -2px); }
+            100% { transform: translate(1px, 2px); }
+        }
+        .tv-static-grain {
+            animation: tvStaticJitter 0.14s steps(2) infinite;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F600;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0A0A0A;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-noidBlack selection:text-noidYellow">
+
+    <!-- Top Announcement Marquee -->
+    <div class="bg-noidBlack text-noidYellow border-b-2 border-noidBlack py-2 overflow-hidden font-mono text-xs sm:text-sm uppercase tracking-wider">
+        <div class="animate-marquee">
+            <span class="mx-6">🇿🇦 HELLO SPRING / HELLO SUMMER CAPSULE — PRESENTED FOR THE PEOPLE BY THE PEOPLE</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">FREE NATIONWIDE COURIER ON ORDERS OVER R1,200 (CODE: KASI)</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">10% OFF FIRST DROP WITH CODE: NOID10</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">PAYFAST • YOCO • OZOW INSTANT EFT • PAYFLEX</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">🇿🇦 HELLO SPRING / HELLO SUMMER CAPSULE — PRESENTED FOR THE PEOPLE BY THE PEOPLE</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">FREE NATIONWIDE COURIER ON ORDERS OVER R1,200 (CODE: KASI)</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">10% OFF FIRST DROP WITH CODE: NOID10</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">PAYFAST • YOCO • OZOW INSTANT EFT • PAYFLEX</span>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-noidYellow border-b-2 border-noidBlack">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 grid grid-cols-3 items-center">
+            <!-- Left Sidebar Trigger -->
+            <div class="flex items-center justify-start">
+                <button onclick="toggleSidebarMenu(true)" aria-label="Open Navigation Sidebar" class="bg-white text-noidBlack p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl border-2 border-noidBlack shadow-brutal-sm hover:bg-noidBlack hover:text-noidYellow transition-all flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    <span class="hidden sm:inline font-mono text-xs font-bold uppercase">Menu</span>
+                </button>
+            </div>
+
+            <!-- Centered Brand Wordmark -->
+            <div class="flex items-center justify-center">
+                <a href="#" class="group">
+                    <div class="bg-noidBlack text-noidYellow font-display text-base sm:text-xl pl-3.5 pr-3 py-0.5 rounded-md tracking-[0.22em] border border-noidBlack group-hover:bg-white group-hover:text-noidBlack transition-colors">
+                        NO-ID®
+                    </div>
+                </a>
+            </div>
+
+            <!-- Right Bag Button -->
+            <div class="flex items-center justify-end">
+                <button onclick="toggleCart(true)" class="relative bg-noidBlack text-noidYellow font-bold text-xs sm:text-sm uppercase px-3 sm:px-4 py-2.5 rounded-xl border-2 border-noidBlack shadow-brutal-sm hover:bg-white hover:text-noidBlack transition-all flex items-center gap-1.5 sm:gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <span class="hidden xs:inline sm:inline">Bag</span>
+                    <span id="cart-count-badge" class="bg-noidYellow text-noidBlack font-mono text-xs font-bold px-1.5 py-0.5 rounded-md border border-noidBlack">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Left Slide-Over Navigation Sidebar (Mobile & Desktop Friendly) -->
+    <div id="sidebar-backdrop" onclick="toggleSidebarMenu(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="nav-sidebar" class="fixed top-0 left-0 h-full w-72 sm:w-80 bg-noidBlack text-noidYellow border-r-2 border-noidBlack z-50 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between">
+        <div>
+            <!-- Sidebar Header -->
+            <div class="bg-noidYellow text-noidBlack border-b-2 border-noidBlack px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="bg-noidBlack text-noidYellow font-display text-lg px-2.5 py-0.5 rounded-md">NO-ID®</span>
+                    <span class="font-mono text-xs font-bold uppercase">@noid_za</span>
+                </div>
+                <button onclick="toggleSidebarMenu(false)" aria-label="Close Sidebar" class="bg-white text-noidBlack font-mono font-bold px-3 py-1.5 rounded-lg border-2 border-noidBlack hover:bg-noidBlack hover:text-noidYellow transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Sidebar Navigation Links -->
+            <nav class="p-5 space-y-2.5 font-mono text-sm uppercase">
+                <a href="#collection" onclick="toggleSidebarMenu(false)" class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-white/5 border border-noidYellow/20 hover:bg-noidYellow hover:text-noidBlack transition-colors">
+                    <span>01. The Run (Drop)</span>
+                    <span>→</span>
+                </a>
+                <a href="#manifesto" onclick="toggleSidebarMenu(false)" class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-white/5 border border-noidYellow/20 hover:bg-noidYellow hover:text-noidBlack transition-colors">
+                    <span>02. Manifesto</span>
+                    <span>→</span>
+                </a>
+                <button onclick="toggleSidebarMenu(false); openSizeGuideModal();" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-white/5 border border-noidYellow/20 hover:bg-noidYellow hover:text-noidBlack transition-colors uppercase">
+                    <span>03. Size Guide (cm)</span>
+                    <span>→</span>
+                </button>
+                <a href="https://www.instagram.com/noid_za/" target="_blank" rel="noopener noreferrer" onclick="toggleSidebarMenu(false)" class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-white/5 border border-noidYellow/20 hover:bg-noidYellow hover:text-noidBlack transition-colors">
+                    <span>04. @noid_za Lookbook</span>
+                    <span>↗</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Sidebar Bottom Social & Origin Tag -->
+        <div class="p-5 border-t border-noidYellow/20 space-y-3 font-mono text-xs">
+            <a href="https://www.instagram.com/noid_za/" target="_blank" rel="noopener noreferrer"
+               class="w-full flex items-center justify-center gap-2 bg-noidYellow text-noidBlack font-bold uppercase py-3 rounded-xl border-2 border-noidYellow hover:bg-white transition-colors">
+                <span>Follow @noid_za on IG</span>
+                <span>↗</span>
+            </a>
+            <p class="text-center text-[10px] text-white/60 uppercase tracking-wider">
+                🇿🇦 Presented For The People By The People
+            </p>
+        </div>
+    </aside>
+
+    <!-- Hero Section with Interactive Retro CRT Box TV -->
+    <section class="bg-noidYellow border-b-2 border-noidBlack">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Left Headline & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.9] tracking-tight uppercase text-noidBlack">
+                        HELLO SPRING/<br>
+                        <span class="inline-block bg-noidBlack text-noidYellow px-3 py-1 mt-1 rounded-xl">HELLO SUMMER</span>
+                    </h1>
+
+                    <p class="text-base sm:text-xl font-medium max-w-2xl leading-relaxed text-noidBlack/90">
+                        Our vital spark of life in the Land. March to the drums of South African flair and flavour, Kasi lifestyle, and Coolerboxes. Presented exclusively for the people, by the people.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#collection" class="bg-noidBlack text-noidYellow font-display text-base sm:text-lg uppercase px-7 py-4 rounded-xl border-2 border-noidBlack shadow-brutal hover:bg-white hover:text-noidBlack transition-all">
+                            Shop The Run ↓
+                        </a>
+                        <button onclick="openSizeGuideModal()" class="bg-white text-noidBlack font-bold text-sm sm:text-base uppercase px-6 py-4 rounded-xl border-2 border-noidBlack shadow-brutal-sm hover:bg-noidBlack hover:text-noidYellow transition-all">
+                            Mzansi Fit Guide
+                        </button>
+                    </div>
+
+                    <!-- SA Flag Color Strip -->
+                    <div class="pt-2 flex items-center gap-2">
+                        <span class="h-3 w-10 rounded-full bg-zaRed border border-noidBlack"></span>
+                        <span class="h-3 w-10 rounded-full bg-zaBlue border border-noidBlack"></span>
+                        <span class="h-3 w-10 rounded-full bg-zaGreen border border-noidBlack"></span>
+                        <span class="h-3 w-10 rounded-full bg-zaGold border border-noidBlack"></span>
+                        <span class="h-3 w-10 rounded-full bg-noidBlack"></span>
+                        <span class="font-mono text-xs font-bold uppercase ml-2">In South Africa, Our Land.</span>
+                    </div>
+                </div>
+
+                <!-- Right Retro CRT Box TV Slideshow (No Outer Card, Clean Mobile Sizing) -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md lg:max-w-full mx-auto">
+                    <div class="relative w-full select-none">
+                        <svg id="retro-tv-svg" viewBox="0 0 440 360" class="w-full h-auto drop-shadow-[6px_6px_0px_#0A0A0A]" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <!-- Curved CRT Screen Clip Path -->
+                                <clipPath id="crt-screen-clip">
+                                    <rect x="36" y="102" width="272" height="200" rx="22"/>
+                                </clipPath>
+                                <!-- Geographically Accurate South Africa Map Silhouette -->
+                                <clipPath id="sa-map-clip">
+                                    <path d="M40,56 L46,84 L58,86 L74,78 L86,74 L106,70 L118,56 L132,30 L146,16 L166,14 L182,22 L192,38 L192,62 L202,74 L198,90 L184,104 L168,126 L146,146 L120,162 L90,174 L60,178 L38,182 L28,174 L26,158 L22,138 L14,116 L16,96 L32,84 Z"/>
+                                </clipPath>
+                                <!-- CRT Scanline Overlay Pattern -->
+                                <pattern id="crt-scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+                                    <rect width="4" height="2" fill="#000000" fill-opacity="0.22"/>
+                                </pattern>
+                                <!-- Fine Static Grain Pattern -->
+                                <pattern id="crt-noise-pattern" width="12" height="12" patternUnits="userSpaceOnUse">
+                                    <rect x="1" y="1" width="2" height="2" fill="#FFFFFF" fill-opacity="0.7"/>
+                                    <rect x="7" y="3" width="2" height="1" fill="#000000" fill-opacity="0.8"/>
+                                    <rect x="4" y="8" width="2" height="2" fill="#F4F600" fill-opacity="0.5"/>
+                                    <rect x="9" y="9" width="2" height="2" fill="#FFFFFF" fill-opacity="0.65"/>
+                                </pattern>
+                            </defs>
+
+                            <!-- Interactive Rabbit-Ear Dipole Antennas (Drag or Click to Tune Static!) -->
+                            <g id="tv-antenna-group" class="cursor-grab active:cursor-grabbing" title="Drag or tap rabbit ears to tune signal!">
+                                <rect x="120" y="12" width="200" height="78" fill="transparent"/>
+                                <path d="M188 86 C188 70, 252 70, 252 86 Z" fill="#0A0A0A"/>
+                                <g id="antenna-left" style="transform-origin: 205px 78px; transition: transform 0.2s ease-out;">
+                                    <line x1="205" y1="78" x2="132" y2="16" stroke="#0A0A0A" stroke-width="5" stroke-linecap="round"/>
+                                    <circle cx="132" cy="16" r="6.5" fill="#F4F600" stroke="#0A0A0A" stroke-width="2.5"/>
+                                </g>
+                                <g id="antenna-right" style="transform-origin: 235px 78px; transition: transform 0.2s ease-out;">
+                                    <line x1="235" y1="78" x2="308" y2="16" stroke="#0A0A0A" stroke-width="5" stroke-linecap="round"/>
+                                    <circle cx="308" cy="16" r="6.5" fill="#F4F600" stroke="#0A0A0A" stroke-width="2.5"/>
+                                </g>
+                            </g>
+
+                            <!-- TV Feet -->
+                            <rect x="58" y="330" width="38" height="14" rx="4" fill="#0A0A0A"/>
+                            <rect x="344" y="330" width="38" height="14" rx="4" fill="#0A0A0A"/>
+
+                            <!-- Outer Retro Box TV Cabinet -->
+                            <rect x="14" y="84" width="412" height="250" rx="28" fill="#18181B" stroke="#0A0A0A" stroke-width="6"/>
+                            <rect x="24" y="92" width="392" height="234" rx="22" fill="#27272A" stroke="#0A0A0A" stroke-width="3"/>
+
+                            <!-- Dark CRT Screen Bezel -->
+                            <rect x="32" y="98" width="280" height="208" rx="25" fill="#0A0A0A"/>
+
+                            <!-- CRT Display Viewport -->
+                            <g id="tv-screen-viewport" clip-path="url(#crt-screen-clip)" onclick="nextTvChannel()" class="cursor-pointer">
+                                <!-- Base Dark Phosphor Backing -->
+                                <rect x="36" y="102" width="272" height="200" fill="#111113"/>
+
+                                <!-- CHANNEL 01: SOUTH AFRICA FLAG MAP -->
+                                <g id="tv-slide-0" style="opacity: 1; transition: opacity 0.45s ease-in-out;">
+                                    <rect x="36" y="102" width="272" height="200" fill="#121215"/>
+                                    <g transform="translate(84, 114) scale(0.86)">
+                                        <!-- Clipped Authentic SA Flag Fill Inside Geographic Map Outline -->
+                                        <g clip-path="url(#sa-map-clip)">
+                                            <!-- Base Green Field -->
+                                            <rect x="0" y="0" width="215" height="195" fill="#007A4D"/>
+                                            <!-- Top Red Band -->
+                                            <rect x="0" y="0" width="215" height="72" fill="#DE3831"/>
+                                            <!-- Bottom Blue Band -->
+                                            <rect x="0" y="124" width="215" height="71" fill="#002395"/>
+                                            <!-- White Fimbriation Y-Band -->
+                                            <polygon points="0,16 94,72 215,72 215,124 94,124 0,180" fill="#FFFFFF"/>
+                                            <!-- Green Center Y-Band -->
+                                            <polygon points="0,30 89,84 215,84 215,112 89,112 0,166" fill="#007A4D"/>
+                                            <!-- Gold Chevron -->
+                                            <polygon points="0,48 72,98 0,148" fill="#FFB612"/>
+                                            <!-- Black Hoist Triangle -->
+                                            <polygon points="0,62 54,98 0,134" fill="#0A0A0A"/>
+                                        </g>
+                                        <!-- Crisp Electric Yellow Geographic Border -->
+                                        <path d="M40,56 L46,84 L58,86 L74,78 L86,74 L106,70 L118,56 L132,30 L146,16 L166,14 L182,22 L192,38 L192,62 L202,74 L198,90 L184,104 L168,126 L146,146 L120,162 L90,174 L60,178 L38,182 L28,174 L26,158 L22,138 L14,116 L16,96 L32,84 Z" fill="none" stroke="#F4F600" stroke-width="3.5" stroke-linejoin="round"/>
+                                        <!-- Lesotho Enclave Cutout -->
+                                        <path d="M138,110 L150,104 L158,114 L150,126 L136,122 Z" fill="#121215" stroke="#F4F600" stroke-width="2.5" stroke-linejoin="round"/>
+                                    </g>
+                                    <text x="172" y="290" text-anchor="middle" fill="#F4F600" font-family="Space Mono, monospace" font-weight="bold" font-size="8.5" letter-spacing="1.5">OUR LAND • SEPT – MARCH</text>
+                                </g>
+
+                                <!-- Dynamic Client Photo & Rebrand Slides Container -->
+                                <g id="tv-dynamic-slides"></g>
+
+                                <!-- Persistent Live Reception Static Layer (Controlled by Rabbit-Ear Antennas) -->
+                                <rect id="tv-live-static" x="36" y="102" width="272" height="200" fill="url(#crt-noise-pattern)" opacity="0.28" class="tv-static-grain" pointer-events="none"/>
+
+                                <!-- Channel-Switch Static Snow Burst -->
+                                <g id="tv-static-burst" style="opacity: 0; transition: opacity 0.12s ease;" pointer-events="none">
+                                    <rect x="36" y="102" width="272" height="200" fill="#18181B"/>
+                                    <rect x="36" y="102" width="272" height="200" fill="url(#crt-noise-pattern)" opacity="0.9"/>
+                                    <rect x="36" y="162" width="272" height="6" fill="#FFFFFF" opacity="0.45"/>
+                                    <rect x="36" y="232" width="272" height="4" fill="#F4F600" opacity="0.55"/>
+                                </g>
+
+                                <!-- CRT Scanlines & Glass Glare -->
+                                <rect x="36" y="102" width="272" height="200" fill="url(#crt-scanlines)" pointer-events="none"/>
+                                <path d="M44 110 Q150 105 292 114 L292 136 Q150 124 44 142 Z" fill="#FFFFFF" fill-opacity="0.09" pointer-events="none"/>
+
+                                <!-- Top-Left Channel OSD -->
+                                <g transform="translate(46, 114)" pointer-events="none">
+                                    <rect x="0" y="0" width="112" height="19" rx="4" fill="#0A0A0A" fill-opacity="0.84"/>
+                                    <text id="tv-osd-label" x="7" y="13" fill="#F4F600" font-family="Space Mono, monospace" font-weight="bold" font-size="8.5">CH 01 • ZA</text>
+                                </g>
+
+                                <!-- Top-Right Live Signal Strength Badge -->
+                                <g transform="translate(234, 114)" pointer-events="none">
+                                    <rect x="0" y="0" width="64" height="19" rx="4" fill="#0A0A0A" fill-opacity="0.84"/>
+                                    <text id="tv-signal-label" x="32" y="13" text-anchor="middle" fill="#F4F600" font-family="Space Mono, monospace" font-weight="bold" font-size="8">SIG 62%</text>
+                                </g>
+                            </g>
+
+                            <!-- Right Side Control Panel (Rotary Dials & Speaker Vents) -->
+                            <g transform="translate(324, 102)">
+                                <!-- Channel Rotary Dial (Interactive) -->
+                                <g onclick="nextTvChannel()" class="cursor-pointer" title="Turn Channel Dial">
+                                    <circle cx="42" cy="36" r="24" fill="#0A0A0A"/>
+                                    <circle cx="42" cy="36" r="19" fill="#F4F600" stroke="#0A0A0A" stroke-width="2"/>
+                                    <g id="tv-channel-knob" style="transform-origin: 42px 36px; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                                        <rect x="39" y="18" width="6" height="36" rx="2" fill="#0A0A0A"/>
+                                    </g>
+                                </g>
+                                <text x="42" y="71" text-anchor="middle" fill="#A1A1AA" font-family="Space Mono, monospace" font-size="7" font-weight="bold">CH</text>
+
+                                <!-- Volume / Fine-Tune Rotary Dial -->
+                                <g onclick="nudgeAntennaSignal()" class="cursor-pointer" title="Fine-Tune Reception">
+                                    <circle cx="42" cy="104" r="22" fill="#0A0A0A"/>
+                                    <circle cx="42" cy="104" r="17" fill="#52525B" stroke="#0A0A0A" stroke-width="2"/>
+                                    <rect x="39.5" y="88" width="5" height="32" rx="2" fill="#0A0A0A" transform="rotate(-30 42 104)"/>
+                                </g>
+                                <text x="42" y="136" text-anchor="middle" fill="#A1A1AA" font-family="Space Mono, monospace" font-size="7" font-weight="bold">TUNE</text>
+
+                                <!-- Power LED & Speaker Grilles -->
+                                <circle cx="42" cy="154" r="4" fill="#DE3831"/>
+                                <g fill="#0A0A0A">
+                                    <rect x="14" y="168" width="56" height="4" rx="2"/>
+                                    <rect x="14" y="177" width="56" height="4" rx="2"/>
+                                    <rect x="14" y="186" width="56" height="4" rx="2"/>
+                                    <rect x="14" y="195" width="56" height="4" rx="2"/>
+                                </g>
+                            </g>
+
+                            <!-- Bottom Center Nameplate (Yellow Text Only, No Border) -->
+                            <text x="172" y="321" text-anchor="middle" fill="#F4F600" font-family="Archivo Black, sans-serif" font-size="13" letter-spacing="2.5">NO-ID</text>
+                        </svg>
+                    </div>
+
+                    <!-- Interactive Channel Strip & Antenna Tuner Controls -->
+                    <div class="mt-3 w-full flex flex-wrap items-center justify-between gap-2 bg-noidBlack text-noidYellow px-3 py-2 rounded-xl border-2 border-noidBlack shadow-brutal-sm">
+                        <div id="tv-channel-buttons" class="flex flex-wrap items-center gap-1"></div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="nudgeAntennaSignal()" class="font-mono text-[11px] font-bold uppercase px-2 py-1 rounded bg-zinc-800 text-noidYellow border border-noidYellow/40 hover:bg-noidYellow hover:text-noidBlack transition-colors" title="Adjust rabbit-ear antennas to clear static">
+                                📡 Tune
+                            </button>
+                            <button onclick="nextTvChannel()" class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-noidYellow text-noidBlack hover:bg-white transition-colors">
+                                Next ↻
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section: THE RUN -->
+    <section id="collection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-widest bg-noidYellow px-3 py-1 rounded-md border border-noidBlack">
+                    CAPSULE 01 • 6 LIMITED PIECES
+                </span>
+                <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-tight mt-3">
+                    THE RUN.
+                </h2>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap gap-2" id="category-filters">
+                <button onclick="filterProducts('all')" data-filter="all" class="filter-btn bg-noidBlack text-noidYellow font-mono text-xs font-bold uppercase px-4 py-2.5 rounded-xl border-2 border-noidBlack transition-all">
+                    All (6)
+                </button>
+                <button onclick="filterProducts('tees')" data-filter="tees" class="filter-btn bg-white text-noidBlack font-mono text-xs font-bold uppercase px-4 py-2.5 rounded-xl border-2 border-noidBlack hover:bg-noidYellow transition-all">
+                    Graphic Tees (3)
+                </button>
+                <button onclick="filterProducts('headwear')" data-filter="headwear" class="filter-btn bg-white text-noidBlack font-mono text-xs font-bold uppercase px-4 py-2.5 rounded-xl border-2 border-noidBlack hover:bg-noidYellow transition-all">
+                    Headwear (2)
+                </button>
+                <button onclick="filterProducts('tops')" data-filter="tops" class="filter-btn bg-white text-noidBlack font-mono text-xs font-bold uppercase px-4 py-2.5 rounded-xl border-2 border-noidBlack hover:bg-noidYellow transition-all">
+                    Vests & Crops (1)
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Rendered by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Editorial Heritage Stamp Divider (Moved & Redesigned) -->
+    <div class="bg-noidOffWhite border-t-2 border-noidBlack py-8 sm:py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white border-2 border-noidBlack rounded-2xl p-4 sm:px-7 sm:py-5 shadow-brutal-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-full bg-noidYellow border-2 border-noidBlack flex items-center justify-center font-display text-xs tracking-tighter shrink-0">
+                        ’18
+                    </div>
+                    <div>
+                        <p class="font-display text-sm sm:text-base uppercase tracking-wide text-noidBlack">
+                            EST. 2018 • CAPSULE COLLECTION
+                        </p>
+                        <p class="font-mono text-[11px] uppercase text-neutral-600">
+                            Spring / Summer Archive Run — Pretoria &amp; Giyani
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase bg-noidBlack text-noidYellow px-4 py-2 rounded-xl">
+                    <span class="w-2 h-2 rounded-full bg-zaGreen animate-pulse"></span>
+                    <span>SEASON WINDOW: SEPT – MARCH</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Brand Manifesto Section -->
+    <section id="manifesto" class="bg-noidBlack text-noidYellow border-y-2 border-noidBlack py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="font-mono text-xs uppercase tracking-widest border border-noidYellow px-3 py-1 rounded-full">
+                    IN SOUTH AFRICA, OUR LAND
+                </span>
+                <span class="font-mono text-xs text-white/70">SEPT — MARCH</span>
+            </div>
+
+            <blockquote class="font-display text-2xl sm:text-4xl lg:text-5xl leading-tight uppercase tracking-tight text-white">
+                “Spring/Summer season in South Africa is our vital spark of life in the Land. It is a season where we march to the drums of <span class="text-noidYellow">South African flair and flavour</span>, the drums of <span class="text-noidYellow">Kasi lifestyle and Coolerboxes</span>.”
+            </blockquote>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 pt-10 border-t border-noidYellow/30 font-mono text-sm">
+                <div class="bg-white/5 p-5 rounded-2xl border border-noidYellow/20">
+                    <p class="text-noidYellow font-bold uppercase mb-2">01 / 1st of September</p>
+                    <p class="text-white/80 text-xs leading-relaxed">
+                        Culture & tradition dictate that we resonate with water thrown at each other and into mid-air — happy halos, crop tops, and summer rain.
+                    </p>
+                </div>
+                <div class="bg-white/5 p-5 rounded-2xl border border-noidYellow/20">
+                    <p class="text-noidYellow font-bold uppercase mb-2">02 / Xitsonga Roots</p>
+                    <p class="text-white/80 text-xs leading-relaxed">
+                        From Giyani to Pretoria & Joburg: Xidloko, Moya Wo Kwetsima, Swi Pfala Dyambu & Teka Hinkwaso woven into heavy 240GSM silhouettes.
+                    </p>
+                </div>
+                <div class="bg-white/5 p-5 rounded-2xl border border-noidYellow/20">
+                    <p class="text-noidYellow font-bold uppercase mb-2">03 / By The People</p>
+                    <p class="text-white/80 text-xs leading-relaxed">
+                        Small-batch drops crafted locally in Mzansi. Once a piece sells out from The Run, it enters the NO-ID® archive.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-noidYellow border-t-2 border-noidBlack py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <span class="bg-noidBlack text-noidYellow font-display text-lg px-3 py-1 rounded-lg">NO-ID®</span>
+                <span class="font-mono text-xs font-bold uppercase">© 2018–2026 NO-ID SOUTH AFRICA. ALL RIGHTS RESERVED.</span>
+            </div>
+            <div class="flex items-center gap-5 font-mono text-xs font-bold uppercase">
+                <a href="https://www.instagram.com/noid_za/" target="_blank" rel="noopener noreferrer" class="underline">Instagram (@noid_za)</a>
+                <button onclick="openSizeGuideModal()" class="underline uppercase">Size Chart</button>
+                <a href="#collection" class="underline">Shop Capsule</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Cart Drawer -->
+    <div id="cart-drawer-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[440px] bg-noidOffWhite border-l-2 border-noidBlack z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="bg-noidYellow border-b-2 border-noidBlack px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <h3 class="font-display text-xl uppercase">Your Bag</h3>
+                <span id="drawer-item-count" class="font-mono text-xs font-bold bg-noidBlack text-noidYellow px-2 py-0.5 rounded-md">0</span>
+            </div>
+            <button onclick="toggleCart(false)" class="bg-white text-noidBlack font-mono font-bold px-3 py-1.5 rounded-lg border-2 border-noidBlack hover:bg-noidBlack hover:text-noidYellow transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- Free Shipping Progress Bar -->
+        <div class="bg-noidBlack text-white px-6 py-3 border-b-2 border-noidBlack">
+            <p id="free-shipping-text" class="font-mono text-xs text-noidYellow mb-1.5">Add R1,200 more for FREE Courier Guy delivery!</p>
+            <div class="w-full h-2 bg-white/20 rounded-full overflow-hidden">
+                <div id="free-shipping-bar" class="h-full bg-noidYellow transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Drawer Footer & Promo Code -->
+        <div id="cart-footer" class="border-t-2 border-noidBlack bg-white p-6 space-y-4">
+            <!-- Promo Code Input -->
+            <div class="flex gap-2">
+                <input id="promo-input" type="text" placeholder="Promo code (e.g. NOID10 or KASI)"
+                       class="flex-1 font-mono text-xs uppercase px-3 py-2.5 rounded-xl border-2 border-noidBlack focus:outline-none focus:bg-noidYellow/20">
+                <button onclick="applyPromoCode()" class="bg-noidBlack text-noidYellow font-mono text-xs font-bold uppercase px-4 py-2.5 rounded-xl border-2 border-noidBlack hover:bg-noidYellow hover:text-noidBlack transition-colors">
+                    Apply
+                </button>
+            </div>
+            <p id="promo-status" class="font-mono text-[11px] hidden"></p>
+
+            <!-- Totals -->
+            <div class="space-y-1.5 font-mono text-xs">
+                <div class="flex justify-between">
+                    <span class="text-neutral-600">Subtotal</span>
+                    <span id="cart-subtotal" class="font-bold">R0.00</span>
+                </div>
+                <div id="discount-row" class="flex justify-between text-zaGreen hidden">
+                    <span id="discount-label">Discount</span>
+                    <span id="cart-discount" class="font-bold">-R0.00</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-neutral-600">Courier (Est.)</span>
+                    <span id="cart-shipping" class="font-bold">R99.00</span>
+                </div>
+                <div class="flex justify-between text-base font-display pt-2 border-t border-neutral-200">
+                    <span>TOTAL (ZAR)</span>
+                    <span id="cart-total">R0.00</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" class="w-full bg-noidYellow text-noidBlack font-display text-base uppercase py-4 rounded-xl border-2 border-noidBlack shadow-brutal hover:bg-noidBlack hover:text-noidYellow transition-all">
+                Complete Order →
+            </button>
+        </div>
+    </aside>
+
+    <!-- Product Quick-View Modal -->
+    <div id="quickview-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white border-2 border-noidBlack rounded-3xl max-w-2xl w-full overflow-hidden shadow-brutal max-h-[90vh] flex flex-col">
+            <div class="bg-noidYellow border-b-2 border-noidBlack px-6 py-4 flex items-center justify-between">
+                <span id="qv-number" class="font-mono text-xs font-bold uppercase bg-noidBlack text-noidYellow px-2.5 py-1 rounded">PIECE #01</span>
+                <button onclick="closeQuickViewModal()" class="bg-white text-noidBlack font-mono font-bold px-3 py-1 rounded-lg border-2 border-noidBlack hover:bg-noidBlack hover:text-noidYellow">✕</button>
+            </div>
+            <div class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                <div id="qv-artwork" class="bg-noidOffWhite border-2 border-noidBlack rounded-2xl p-4 flex items-center justify-center"></div>
+                <div class="space-y-4">
+                    <h3 id="qv-title" class="font-display text-2xl uppercase leading-tight"></h3>
+                    <p id="qv-price" class="font-mono text-xl font-bold bg-noidYellow inline-block px-3 py-1 rounded-lg border border-noidBlack"></p>
+                    <p id="qv-desc" class="text-sm text-neutral-700 leading-relaxed"></p>
+                    <div class="bg-noidOffWhite border border-noidBlack rounded-xl p-3 font-mono text-xs space-y-1">
+                        <p class="font-bold uppercase">Garment Construction:</p>
+                        <p id="qv-specs" class="text-neutral-700"></p>
+                    </div>
+                    <div>
+                        <label class="block font-mono text-xs font-bold uppercase mb-1.5">Select Size:</label>
+                        <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <button id="qv-add-btn" class="w-full bg-noidBlack text-noidYellow font-display text-sm uppercase py-3.5 rounded-xl border-2 border-noidBlack shadow-brutal-sm hover:bg-noidYellow hover:text-noidBlack transition-all">
+                        Add to Bag
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Direct Order Reservation Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white border-2 border-noidBlack rounded-3xl max-w-lg w-full overflow-hidden shadow-brutal max-h-[92vh] flex flex-col">
+            <div class="bg-noidBlack text-noidYellow border-b-2 border-noidBlack px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-white/70">DIRECT STUDIO ORDER</span>
+                    <h3 class="font-display text-xl uppercase">NO-ID® Order Request</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="bg-noidYellow text-noidBlack font-mono font-bold px-3 py-1 rounded-lg">✕</button>
+            </div>
+
+            <div id="checkout-body" class="p-6 overflow-y-auto space-y-5">
+                <div class="space-y-3">
+                    <h4 class="font-display text-sm uppercase bg-noidYellow inline-block px-2.5 py-1 rounded border border-noidBlack">
+                        Your Contact & Delivery Info
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="chk-name" type="text" placeholder="Full Name (e.g. Khutso Baloyi)" class="font-sans text-sm px-3.5 py-2.5 rounded-xl border-2 border-noidBlack focus:outline-none focus:bg-noidYellow/20">
+                        <input id="chk-phone" type="tel" placeholder="SA Cellphone / WhatsApp" class="font-sans text-sm px-3.5 py-2.5 rounded-xl border-2 border-noidBlack focus:outline-none focus:bg-noidYellow/20">
+                    </div>
+                    <input id="chk-email" type="email" placeholder="Email Address" class="w-full font-sans text-sm px-3.5 py-2.5 rounded-xl border-2 border-noidBlack focus:outline-none focus:bg-noidYellow/20">
+                    <input id="chk-address" type="text" placeholder="City / Suburb / Delivery Address" class="w-full font-sans text-sm px-3.5 py-2.5 rounded-xl border-2 border-noidBlack focus:outline-none focus:bg-noidYellow/20">
+                </div>
+
+                <!-- Summary & Submit Action -->
+                <div class="bg-noidBlack text-white rounded-2xl p-4 space-y-2 font-mono text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-white/70">Selected Pieces</span>
+                        <span id="chk-summary-count">0 items</span>
+                    </div>
+                    <div class="flex justify-between text-base font-display text-noidYellow pt-1 border-t border-white/20">
+                        <span>ORDER TOTAL</span>
+                        <span id="chk-final-total">R0.00</span>
+                    </div>
+                </div>
+
+                <p id="chk-error" class="hidden font-mono text-xs text-zaRed font-bold bg-zaRed/10 border border-zaRed px-3 py-2 rounded-xl"></p>
+
+                <button id="chk-submit-btn" onclick="processPayment()" class="w-full bg-noidYellow text-noidBlack font-display text-base uppercase py-4 rounded-xl border-2 border-noidBlack shadow-brutal hover:bg-white transition-all">
+                    Submit Order Request →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 bg-noidBlack text-noidYellow font-mono text-xs font-bold uppercase px-4 py-3 rounded-xl border-2 border-noidYellow shadow-brutal transform translate-y-24 opacity-0 transition-all duration-300">
+        Added to bag!
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. PRODUCT CATALOG & CUSTOM VECTOR ARTWORK
+        // ==========================================
+        const PRODUCTS = [
+            {
+                id: 'xidloko-bucket',
+                number: '01',
+                name: 'Xidloko Crochet Bucket Hat',
+                category: 'headwear',
+                price: 380,
+                sizes: ['S/M', 'L/XL'],
+                specs: '100% Heavy Cotton Yarn • Hand-crocheted Mzansi tricolor crown • Breathable summer weave',
+                desc: 'Handcrafted Xitsonga-inspired crochet bucket hat built for sun-drenched coolerbox sessions and Kasi street runs.',
+                svg: `<svg viewBox="0 0 220 200" class="w-44 h-44 mx-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Under-brim dark shadow depth -->
+                    <ellipse cx="110" cy="136" rx="86" ry="20" fill="#0A0A0A"/>
+                    <!-- Bucket Hat Crown Body (Tapered cylindrical bucket side walls) -->
+                    <path d="M62 56 L52 112 Q110 124 168 112 L158 56 Z" fill="#18181B" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round"/>
+                    <!-- Flat Circular Top Crown -->
+                    <ellipse cx="110" cy="56" rx="48" ry="11" fill="#27272A" stroke="#0A0A0A" stroke-width="4"/>
+                    <!-- Hand-Crocheted Mzansi Tricolor Crown Bands -->
+                    <path d="M58 79 Q110 89 162 79 L164 89 Q110 99 56 89 Z" fill="#007A4D"/>
+                    <path d="M56 89 Q110 99 164 89 L166 96 Q110 106 54 96 Z" fill="#FFB612"/>
+                    <path d="M54 96 Q110 106 166 96 L168 103 Q110 113 52 103 Z" fill="#DE3831"/>
+                    <!-- Subtle Crochet Stitch Texture Dashes -->
+                    <path d="M65 69 Q110 78 155 69" fill="none" stroke="#F4F600" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round"/>
+                    <!-- Woven NO-ID Front Crown Patch -->
+                    <rect x="86" y="61" width="48" height="16" rx="3" fill="#F4F600" stroke="#0A0A0A" stroke-width="2.2"/>
+                    <text x="110" y="72" text-anchor="middle" fill="#0A0A0A" font-family="Archivo Black, sans-serif" font-size="9">NO-ID®</text>
+                    <!-- Downward-Sloping 360° Bucket Hat Brim -->
+                    <path d="M52 108 L22 132 Q110 156 198 132 L168 108 Q110 122 52 108 Z" fill="#F4F600" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round"/>
+                    <!-- Brim Topstitching Lines -->
+                    <path d="M35 125 Q110 146 185 125" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <path d="M44 117 Q110 135 176 117" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-dasharray="4 3"/>
+                </svg>`
+            },
+            {
+                id: 'chommie-tee',
+                number: '02',
+                name: 'Chommie Lover Friend Boxy Tee',
+                category: 'tees',
+                price: 550,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                specs: '240GSM Combed SA Cotton • Relaxed drop-shoulder boxy cut • High-density plastisol print',
+                desc: 'Celebrating brotherhood, sisterhood, and day-one chommies across the township and suburbs.',
+                svg: `<svg viewBox="0 0 220 200" class="w-44 h-44 mx-auto" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M64 34 L88 26 Q110 38 132 26 L156 34 L188 64 L168 88 L150 74 L150 174 L70 174 L70 74 L52 88 L32 64 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round"/>
+                    <rect x="82" y="68" width="56" height="58" rx="6" fill="#007A4D" stroke="#0A0A0A" stroke-width="2.5"/>
+                    <text x="110" y="88" text-anchor="middle" fill="#F4F600" font-family="Archivo Black, sans-serif" font-size="9">CHOMMIE</text>
+                    <text x="110" y="101" text-anchor="middle" fill="#FFFFFF" font-family="Archivo Black, sans-serif" font-size="9">LOVER</text>
+                    <text x="110" y="114" text-anchor="middle" fill="#F4F600" font-family="Archivo Black, sans-serif" font-size="9">FRIEND</text>
+                </svg>`
+            },
+            {
+                id: 'identity-crisis-tee',
+                number: '03',
+                name: 'Identity Crisis Pop-Art Tee',
+                category: 'tees',
+                price: 580,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                specs: '240GSM Heavyweight Cotton • Vibrant multi-screen editorial chest print • Ribbed collar',
+                desc: 'Our signature editorial tee questioning modern identity through bold primary pop-art portraiture.',
+                svg: `<svg viewBox="0 0 220 200" class="w-44 h-44 mx-auto" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M64 34 L88 26 Q110 38 132 26 L156 34 L188 64 L168 88 L150 74 L150 174 L70 174 L70 74 L52 88 L32 64 Z" fill="#F7F7F5" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round"/>
+                    <rect x="82" y="66" width="56" height="62" rx="4" fill="#DE3831" stroke="#0A0A0A" stroke-width="2.5"/>
+                    <circle cx="110" cy="92" r="16" fill="#FFB612" stroke="#0A0A0A" stroke-width="2"/>
+                    <text x="110" y="121" text-anchor="middle" fill="#FFFFFF" font-family="Archivo Black, sans-serif" font-size="8">WHO AM I?</text>
+                </svg>`
+            },
+            {
+                id: 'teka-hinkwaso-tee',
+                number: '04',
+                name: 'Teka Hinkwaso Graphic Tee',
+                category: 'tees',
+                price: 550,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                specs: '240GSM Jet-Black Cotton • Electric yellow puff-ink typography • Pre-shrunk boxy block',
+                desc: 'Xitsonga for "Take Everything" — an unapologetic anthem for claiming space and blessings.',
+                svg: `<svg viewBox="0 0 220 200" class="w-44 h-44 mx-auto" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M64 34 L88 26 Q110 38 132 26 L156 34 L188 64 L168 88 L150 74 L150 174 L70 174 L70 74 L52 88 L32 64 Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round"/>
+                    <text x="110" y="88" text-anchor="middle" fill="#F4F600" font-family="Archivo Black, sans-serif" font-size="13">TEKA</text>
+                    <text x="110" y="105" text-anchor="middle" fill="#FFFFFF" font-family="Archivo Black, sans-serif" font-size="11">HINKWASO</text>
+                    <rect x="84" y="114" width="52" height="5" rx="2.5" fill="#F4F600"/>
+                </svg>`
+            },
+            {
+                id: 'swi-pfala-dyambu-cap',
+                number: '05',
+                name: 'Swi Pfala Dyambu 6-Panel Cap',
+                category: 'headwear',
+                price: 340,
+                sizes: ['ONE SIZE'],
+                specs: 'Brushed Bull Denim • 3D Puff Embroidery • Brass NO-ID® buckle strap closure',
+                desc: 'Shade from the blazing Highveld and Lowveld summer sun with heavy 3D Xitsonga embroidery.',
+                svg: `<svg viewBox="0 0 220 200" class="w-44 h-44 mx-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Soft Ground Shadow -->
+                    <ellipse cx="114" cy="154" rx="78" ry="11" fill="#0A0A0A" fill-opacity="0.14"/>
+                    <!-- Top Crown Button (Squatchee) -->
+                    <ellipse cx="96" cy="48" rx="8" ry="3.5" fill="#F4F600" stroke="#0A0A0A" stroke-width="2.5"/>
+                    <!-- Main 6-Panel Structured Crown (3/4 Front-Right View) -->
+                    <path d="M36 116 C34 72, 62 49, 96 49 C130 49, 156 70, 156 112 Q96 124 36 116 Z" fill="#18181B" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round"/>
+                    <!-- Front 2 Structured Panels Highlight -->
+                    <path d="M96 49 C114 49, 134 62, 144 113 Q116 119 88 119 C88 86, 91 64, 96 49 Z" fill="#27272A"/>
+                    <!-- 6-Panel Stitched Seam Lines -->
+                    <path d="M96 49 C90 72, 88 94, 88 119" fill="none" stroke="#0A0A0A" stroke-width="2.2"/>
+                    <path d="M96 49 C118 66, 136 88, 144 113" fill="none" stroke="#0A0A0A" stroke-width="2.2"/>
+                    <path d="M96 49 C68 66, 52 88, 48 117" fill="none" stroke="#0A0A0A" stroke-width="2.2"/>
+                    <!-- Embroidered Ventilation Eyelets -->
+                    <circle cx="71" cy="70" r="2.6" fill="#0A0A0A" stroke="#F4F600" stroke-width="1.3"/>
+                    <circle cx="112" cy="66" r="2.6" fill="#0A0A0A" stroke="#F4F600" stroke-width="1.3"/>
+                    <circle cx="136" cy="76" r="2.6" fill="#0A0A0A" stroke="#F4F600" stroke-width="1.3"/>
+                    <!-- Side Brass Strap Hint -->
+                    <rect x="33" y="102" width="10" height="8" rx="2" fill="#FFB612" stroke="#0A0A0A" stroke-width="2"/>
+                    <!-- Front 3D Puff Embroidery -->
+                    <text x="116" y="99" text-anchor="middle" fill="#F4F600" font-family="Archivo Black, sans-serif" font-size="11.5" letter-spacing="0.4" transform="rotate(-4 116 99)">NO-ID®</text>
+                    <!-- Dark Curved Under-Bill / Visor Underside -->
+                    <path d="M84 118 C126 118, 174 122, 198 134 C178 148, 128 148, 86 130 Z" fill="#0A0A0A"/>
+                    <!-- Sculpted Curved Electric-Yellow Visor / Brim -->
+                    <path d="M82 116 C122 108, 172 114, 198 133 C172 142, 122 136, 82 122 Z" fill="#F4F600" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round"/>
+                    <!-- Curved Visor Topstitching Rows -->
+                    <path d="M92 116 C128 111, 166 116, 189 131" fill="none" stroke="#0A0A0A" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+                    <path d="M89 119 C125 115, 162 120, 184 134" fill="none" stroke="#0A0A0A" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+                </svg>`
+            },
+            {
+                id: 'friday-utility-crop',
+                number: '06',
+                name: '1st of Sept Utility Crop Vest',
+                category: 'tops',
+                price: 520,
+                sizes: ['XS', 'S', 'M', 'L'],
+                specs: 'Ripstop Cotton Twill • Dual chest cargo pockets • Cropped boxy silhouette with matte snaps',
+                desc: 'Engineered for 1st of September water splashes, groove nights, and layered summer styling.',
+                svg: `<svg viewBox="0 0 220 200" class="w-44 h-44 mx-auto" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M74 34 L92 34 Q110 54 128 34 L146 34 L154 84 L154 148 L66 148 L66 84 Z" fill="#F4F600" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round"/>
+                    <line x1="110" y1="50" x2="110" y2="148" stroke="#0A0A0A" stroke-width="3"/>
+                    <rect x="75" y="84" width="26" height="32" rx="4" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
+                    <rect x="119" y="84" width="26" height="32" rx="4" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
+                    <text x="110" y="136" text-anchor="middle" fill="#0A0A0A" font-family="Space Mono, monospace" font-weight="bold" font-size="8">01 SEPT • ZA</text>
+                </svg>`
+            }
+        ];
+
+        // ==========================================
+        // 2. RETRO BOX TV SLIDESHOW & INTERACTIVE ANTENNA TUNER
+        // ==========================================
+        // Put your client photos in the SAME folder as index.html with these exact filenames:
+        const TV_PHOTO_SLIDES = [
+            {
+                file: 'tv-slide-1.jpg',
+                osd: 'CH 02 • @NOID_ZA',
+                title: 'WHO ARE YOU? — IDENTITY CRISIS TEE',
+                subtitle: 'PRE-ORDER • R280 • MODEL @UN'
+            },
+            {
+                file: 'tv-slide-2.jpg',
+                osd: 'CH 03 • @NOID_ZA',
+                title: 'IDENTITY CRISIS LETTERHEAD TEE',
+                subtitle: 'QUEST FOR SELF-ACTUALISATION'
+            },
+            {
+                file: 'tv-slide-3.jpg',
+                osd: 'CH 04 • @NOID_ZA',
+                title: 'XIMATSATSA — BLACK LEATHER 2-PIECE',
+                subtitle: 'ILLUMINATED FEMALE CAPSULE'
+            },
+            {
+                file: 'tv-slide-4.jpg',
+                osd: 'CH 05 • @NOID_ZA',
+                title: 'XIVUMBIWA XA HOSI — CREATURES OF GOD',
+                subtitle: 'ILLUMINATED LEATHER 2-PIECE'
+            },
+            {
+                file: 'tv-slide-5.jpg',
+                osd: 'CH 06 • @NOID_ZA',
+                title: 'XICHAVO • DISCIPLINE-HONOR',
+                subtitle: 'ODE TO FRONTLINE WARRIORS'
+            }
+        ];
+
+        let currentTvChannel = 0;
+        let tvAutoTimer = null;
+        let antennaAngle = 0; // -45 to +45 degrees; near +18 gives crystal-clear reception
+
+        function getTotalTvChannels() {
+            // CH 01 (SA Flag Map) + TV_PHOTO_SLIDES + Final Rebrand PNG
+            return 1 + TV_PHOTO_SLIDES.length + 1;
+        }
+
+        function buildDynamicTvSlides() {
+            const container = document.getElementById('tv-dynamic-slides');
+            const btnBar = document.getElementById('tv-channel-buttons');
+            if (!container || !btnBar) return;
+
+            let slidesMarkup = '';
+
+            // Photo Slides (Channels 02 .. N)
+            TV_PHOTO_SLIDES.forEach((slide, idx) => {
+                const chIndex = idx + 1;
+                slidesMarkup += `
+                    <g id="tv-slide-${chIndex}" style="opacity: 0; transition: opacity 0.45s ease-in-out;">
+                        <rect x="36" y="102" width="272" height="200" fill="#141417"/>
+                        <!-- Guide badge visible only if the .jpg file has not been placed in folder yet -->
+                        <rect x="74" y="168" width="196" height="44" rx="8" fill="#0A0A0A" stroke="#F4F600" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <text x="172" y="187" text-anchor="middle" fill="#F4F600" font-family="Space Mono, monospace" font-weight="bold" font-size="9">FILE: ${slide.file}</text>
+                        <text x="172" y="201" text-anchor="middle" fill="#A1A1AA" font-family="Space Mono, monospace" font-size="7.5">PLACE IN SAME FOLDER AS HTML</text>
+                        <!-- Actual Client Lookbook Photo -->
+                        <image href="${slide.file}" x="36" y="102" width="272" height="200" preserveAspectRatio="xMidYMid slice"/>
+                        <!-- Lower-Third Broadcast Caption -->
+                        <rect x="36" y="264" width="272" height="38" fill="#0A0A0A" fill-opacity="0.86"/>
+                        <text x="46" y="279" fill="#F4F600" font-family="Archivo Black, sans-serif" font-size="8.5" letter-spacing="0.4">${slide.title}</text>
+                        <text x="46" y="292" fill="#FFFFFF" font-family="Space Mono, monospace" font-size="7.5">${slide.subtitle}</text>
+                    </g>
+                `;
+            });
+
+            // Final Rebrand Slide (Centered Image, No Description Text)
+            const rebrandIndex = TV_PHOTO_SLIDES.length + 1;
+            slidesMarkup += `
+                <g id="tv-slide-${rebrandIndex}" style="opacity: 0; transition: opacity 0.45s ease-in-out;">
+                    <rect x="36" y="102" width="272" height="200" fill="#0A0A0A"/>
+                    <!-- Crisp Vector Recreation of Your New 'no-id' Card-Icon Rebrand Logo -->
+                    <g transform="translate(172, 202)">
+                        <text x="-66" y="12" text-anchor="middle" fill="#FFFFFF" font-family="Archivo Black, sans-serif" font-size="34" letter-spacing="-1">n</text>
+                        <circle cx="-26" cy="0" r="17" fill="#FFFFFF"/>
+                        <rect x="-36" y="-8" width="20" height="16" rx="2.5" fill="#0A0A0A"/>
+                        <rect x="-36" y="-4.5" width="20" height="3" fill="#FFFFFF"/>
+                        <rect x="-33" y="1" width="6" height="2" fill="#FFFFFF"/>
+                        <rect x="-33" y="4.5" width="11" height="2" fill="#FFFFFF"/>
+                        <rect x="-3" y="-3" width="13" height="6" fill="#FFFFFF"/>
+                        <text x="36" y="12" text-anchor="middle" fill="#FFFFFF" font-family="Archivo Black, sans-serif" font-size="34" letter-spacing="-1">id</text>
+                    </g>
+                    <!-- Centered tv-rebrand.png Overlay -->
+                    <image href="tv-rebrand.png" x="62" y="122" width="220" height="160" preserveAspectRatio="xMidYMid meet"/>
+                </g>
+            `;
+
+            container.innerHTML = slidesMarkup;
+
+            // Build numbered channel buttons
+            const total = getTotalTvChannels();
+            let buttonsMarkup = '';
+            for (let i = 0; i < total; i++) {
+                const label = String(i + 1).padStart(2, '0');
+                buttonsMarkup += `
+                    <button type="button" onclick="setTvChannel(${i})" data-tv-btn="${i}"
+                        class="tv-ch-btn font-mono text-[10px] font-bold px-2 py-1 rounded transition-colors ${i === 0 ? 'bg-noidYellow text-noidBlack' : 'bg-zinc-800 text-white/80 hover:bg-zinc-700'}">
+                        ${label}
+                    </button>
+                `;
+            }
+            btnBar.innerHTML = buttonsMarkup;
+        }
+
+        function setTvChannel(index) {
+            const total = getTotalTvChannels();
+            currentTvChannel = ((index % total) + total) % total;
+
+            // Brief CRT static burst when switching channels
+            const burst = document.getElementById('tv-static-burst');
+            if (burst) {
+                burst.style.opacity = '0.85';
+                setTimeout(() => { burst.style.opacity = '0'; }, 130);
+            }
+
+            // Fade slides
+            for (let i = 0; i < total; i++) {
+                const slideEl = document.getElementById(`tv-slide-${i}`);
+                if (slideEl) {
+                    slideEl.style.opacity = i === currentTvChannel ? '1' : '0';
+                }
+            }
+
+            // Update OSD label
+            const osd = document.getElementById('tv-osd-label');
+            if (osd) {
+                if (currentTvChannel === 0) {
+                    osd.textContent = 'CH 01 • ZA';
+                } else if (currentTvChannel <= TV_PHOTO_SLIDES.length) {
+                    osd.textContent = TV_PHOTO_SLIDES[currentTvChannel - 1].osd;
+                } else {
+                    osd.textContent = `CH ${String(currentTvChannel + 1).padStart(2, '0')} • NO-ID`;
+                }
+            }
+
+            // Rotate side channel dial
+            const knob = document.getElementById('tv-channel-knob');
+            if (knob) {
+                knob.style.transform = `rotate(${currentTvChannel * 42}deg)`;
+            }
+
+            // Highlight active channel button
+            document.querySelectorAll('.tv-ch-btn').forEach((btn, idx) => {
+                btn.className = `tv-ch-btn font-mono text-[10px] font-bold px-2 py-1 rounded transition-colors ${idx === currentTvChannel ? 'bg-noidYellow text-noidBlack' : 'bg-zinc-800 text-white/80 hover:bg-zinc-700'}`;
+            });
+
+            restartTvAutoCycle();
+        }
+
+        function nextTvChannel() {
+            setTvChannel(currentTvChannel + 1);
+        }
+
+        function restartTvAutoCycle() {
+            if (tvAutoTimer) clearInterval(tvAutoTimer);
+            tvAutoTimer = setInterval(() => {
+                setTvChannel(currentTvChannel + 1);
+            }, 5200);
+        }
+
+        function applyAntennaAngle(deg) {
+            antennaAngle = Math.max(-45, Math.min(45, deg));
+            const leftEar = document.getElementById('antenna-left');
+            const rightEar = document.getElementById('antenna-right');
+            if (leftEar) leftEar.style.transform = `rotate(${antennaAngle * 0.75}deg)`;
+            if (rightEar) rightEar.style.transform = `rotate(${-antennaAngle * 0.85}deg)`;
+
+            // Sweet spot around +18deg reduces static snow to near zero
+            const distFromSweetSpot = Math.abs(antennaAngle - 18);
+            const signalPct = Math.max(38, Math.min(100, Math.round(100 - distFromSweetSpot * 1.35)));
+            const staticOpacity = Math.max(0.02, ((100 - signalPct) / 100) * 0.65);
+
+            const liveStatic = document.getElementById('tv-live-static');
+            const sigLabel = document.getElementById('tv-signal-label');
+            if (liveStatic) liveStatic.setAttribute('opacity', staticOpacity.toFixed(2));
+            if (sigLabel) {
+                sigLabel.textContent = signalPct >= 95 ? 'HD CLEAR' : `SIG ${signalPct}%`;
+                sigLabel.setAttribute('fill', signalPct >= 95 ? '#4ADE80' : '#F4F600');
+            }
+        }
+
+        function nudgeAntennaSignal() {
+            // Smoothly step toward the sweet spot (+18 deg) or cycle angles
+            const nextAngle = Math.abs(antennaAngle - 18) <= 4 ? -12 : 18;
+            applyAntennaAngle(nextAngle);
+        }
+
+        function initAntennaDrag() {
+            const group = document.getElementById('tv-antenna-group');
+            const svg = document.getElementById('retro-tv-svg');
+            if (!group || !svg) return;
+
+            let dragging = false;
+            const updateFromClientX = (clientX) => {
+                const rect = svg.getBoundingClientRect();
+                const ratio = (clientX - rect.left) / rect.width; // 0 to 1
+                const mappedDeg = (ratio - 0.5) * 90;
+                applyAntennaAngle(mappedDeg);
+            };
+
+            group.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                updateFromClientX(e.clientX);
+            });
+            window.addEventListener('pointermove', (e) => {
+                if (dragging) updateFromClientX(e.clientX);
+            });
+            window.addEventListener('pointerup', () => {
+                dragging = false;
+            });
+        }
+
+        // ==========================================
+        // 3. NAVIGATION SIDEBAR, PRODUCT GRID & QUICK VIEW
+        // ==========================================
+        let activeFilter = 'all';
+        let selectedSizes = {};
+
+        function toggleSidebarMenu(open) {
+            const sidebar = document.getElementById('nav-sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (!sidebar || !backdrop) return;
+            if (open) {
+                backdrop.classList.remove('hidden');
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function filterProducts(category) {
+            activeFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn bg-noidBlack text-noidYellow font-mono text-xs font-bold uppercase px-4 py-2.5 rounded-xl border-2 border-noidBlack transition-all';
+                } else {
+                    btn.className = 'filter-btn bg-white text-noidBlack font-mono text-xs font-bold uppercase px-4 py-2.5 rounded-xl border-2 border-noidBlack hover:bg-noidYellow transition-all';
+                }
+            });
+            renderProducts();
+        }
+
+        function selectCardSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            if (!grid) return;
+
+            const filtered = activeFilter === 'all'
+                ? PRODUCTS
+                : PRODUCTS.filter(p => p.category === activeFilter);
+
+            grid.innerHTML = filtered.map(product => {
+                const chosenSize = selectedSizes[product.id] || product.sizes[0];
+                return `
+                    <article class="bg-white border-2 border-noidBlack rounded-3xl overflow-hidden shadow-brutal flex flex-col justify-between transition-transform hover:-translate-y-1">
+                        <div>
+                            <!-- Card Top Header -->
+                            <div class="bg-noidOffWhite border-b-2 border-noidBlack px-5 py-3 flex items-center justify-between font-mono text-xs">
+                                <span class="font-bold">PIECE #${product.number}</span>
+                                <span class="bg-noidYellow px-2.5 py-0.5 rounded-md border border-noidBlack font-bold">R${product.price}</span>
+                            </div>
+
+                            <!-- Artwork Viewport -->
+                            <div onclick="openQuickViewModal('${product.id}')" class="p-6 bg-noidOffWhite/60 border-b-2 border-noidBlack cursor-pointer group relative">
+                                <div class="transform group-hover:scale-105 transition-transform duration-300">
+                                    ${product.svg}
+                                </div>
+                                <span class="absolute bottom-3 right-3 font-mono text-[10px] font-bold uppercase bg-white px-2.5 py-1 rounded-lg border border-noidBlack opacity-85 group-hover:bg-noidYellow">
+                                    Quick Specs +
+                                </span>
+                            </div>
+
+                            <!-- Title & Description -->
+                            <div class="p-5 space-y-3">
+                                <h3 class="font-display text-xl uppercase leading-tight">${product.name}</h3>
+                                <p class="text-xs text-neutral-600 leading-relaxed">${product.desc}</p>
+
+                                <!-- Size Selector -->
+                                <div class="pt-1">
+                                    <span class="block font-mono text-[10px] font-bold uppercase text-neutral-500 mb-1.5">Size:</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${product.sizes.map(sz => `
+                                            <button type="button" onclick="selectCardSize('${product.id}', '${sz}')"
+                                                class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg border-2 border-noidBlack transition-colors ${chosenSize === sz ? 'bg-noidBlack text-noidYellow' : 'bg-white text-noidBlack hover:bg-noidYellow/50'}">
+                                                ${sz}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add To Bag Footer -->
+                        <div class="p-5 pt-0">
+                            <button type="button" onclick="addToCart('${product.id}', '${chosenSize}')"
+                                class="w-full bg-noidYellow text-noidBlack font-display text-sm uppercase py-3.5 rounded-xl border-2 border-noidBlack shadow-brutal-sm hover:bg-noidBlack hover:text-noidYellow transition-all">
+                                Add to Bag — R${product.price}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openQuickViewModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            let qvSize = selectedSizes[product.id] || product.sizes[0];
+
+            document.getElementById('qv-number').textContent = `PIECE #${product.number}`;
+            document.getElementById('qv-artwork').innerHTML = product.svg;
+            document.getElementById('qv-title').textContent = product.name;
+            document.getElementById('qv-price').textContent = `R${product.price} ZAR`;
+            document.getElementById('qv-desc').textContent = product.desc;
+            document.getElementById('qv-specs').textContent = product.specs;
+
+            const renderQvSizes = () => {
+                document.getElementById('qv-sizes').innerHTML = product.sizes.map(sz => `
+                    <button type="button" data-qv-sz="${sz}"
+                        class="font-mono text-xs font-bold px-3 py-1.5 rounded-lg border-2 border-noidBlack ${qvSize === sz ? 'bg-noidBlack text-noidYellow' : 'bg-white text-noidBlack'}">
+                        ${sz}
+                    </button>
+                `).join('');
+                document.querySelectorAll('[data-qv-sz]').forEach(btn => {
+                    btn.onclick = () => {
+                        qvSize = btn.dataset.qvSz;
+                        selectedSizes[product.id] = qvSize;
+                        renderQvSizes();
+                        renderProducts();
+                    };
+                });
+            };
+            renderQvSizes();
+
+            document.getElementById('qv-add-btn').onclick = () => {
+                addToCart(product.id, qvSize);
+                closeQuickViewModal();
+            };
+
+            document.getElementById('quickview-modal').classList.remove('hidden');
+        }
+
+        function closeQuickViewModal() {
+            document.getElementById('quickview-modal').classList.add('hidden');
+        }
+
+        function openSizeGuideModal() {
+            document.getElementById('sizeguide-modal').classList.remove('hidden');
+        }
+
+        function closeSizeGuideModal() {
+            document.getElementById('sizeguide-modal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 4. SHOPPING BAG STATE, PROMO CODES & DRAWER
+        // ==========================================
+        let cart = [];
+        let activePromo = null;
+
+        function loadCartSafe() {
+            try {
+                const raw = localStorage.getItem('noid_za_cart_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) cart = parsed;
+                }
+            } catch (e) {
+                cart = [];
+            }
+        }
+
+        function saveCartSafe() {
+            try {
+                localStorage.setItem('noid_za_cart_v1', JSON.stringify(cart));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            if (!drawer || !backdrop) return;
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function addToCart(productId, size) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId && item.size === size);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    size: size,
+                    qty: 1
+                });
+            }
+            saveCartSafe();
+            updateCartUI();
+            showToast(`Added ${product.name} (${size}) to bag!`);
+        }
+
+        function changeCartQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCartSafe();
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-input');
+            const status = document.getElementById('promo-status');
+            if (!input || !status) return;
+
+            const code = input.value.trim().toUpperCase();
+            status.classList.remove('hidden', 'text-zaGreen', 'text-zaRed');
+
+            if (code === 'NOID10') {
+                activePromo = { code: 'NOID10', type: 'percent', value: 0.10 };
+                status.textContent = '✓ NOID10 applied: 10% off your capsule order!';
+                status.classList.add('text-zaGreen');
+            } else if (code === 'KASI') {
+                activePromo = { code: 'KASI', type: 'freeship', value: 0 };
+                status.textContent = '✓ KASI applied: Free nationwide courier unlocked!';
+                status.classList.add('text-zaGreen');
+            } else {
+                activePromo = null;
+                status.textContent = '✕ Invalid code. Try NOID10 or KASI.';
+                status.classList.add('text-zaRed');
+            }
+            updateCartUI();
+        }
+
+        function calculateTotals(baseShipping = 99) {
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            let discount = 0;
+            if (activePromo && activePromo.type === 'percent') {
+                discount = Math.round(subtotal * activePromo.value);
+            }
+            const afterDiscount = Math.max(0, subtotal - discount);
+            const qualifiesFreeShip = afterDiscount >= 1200 || (activePromo && activePromo.type === 'freeship') || subtotal === 0;
+            const shipping = qualifiesFreeShip ? 0 : baseShipping;
+            const total = afterDiscount + shipping;
+            return { subtotal, discount, shipping, total, qualifiesFreeShip };
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-count-badge');
+            const drawerCount = document.getElementById('drawer-item-count');
+            if (badge) badge.textContent = totalQty;
+            if (drawerCount) drawerCount.textContent = totalQty;
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            if (!container || !footer) return;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <p class="font-display text-xl uppercase">Your Bag is Empty</p>
+                        <p class="font-mono text-xs text-neutral-500">Add pieces from The Run to start your order.</p>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+            } else {
+                footer.classList.remove('hidden');
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="bg-white border-2 border-noidBlack rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="font-display text-sm uppercase">${item.name}</p>
+                            <p class="font-mono text-xs text-neutral-600">Size: ${item.size} • R${item.price} each</p>
+                        </div>
+                        <div class="flex items-center gap-2 font-mono text-xs font-bold">
+                            <button onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg border-2 border-noidBlack bg-noidOffWhite hover:bg-noidYellow">-</button>
+                            <span>${item.qty}</span>
+                            <button onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg border-2 border-noidBlack bg-noidOffWhite hover:bg-noidYellow">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const { subtotal, discount, shipping, total, qualifiesFreeShip } = calculateTotals(99);
+            document.getElementById('cart-subtotal').textContent = `R${subtotal.toFixed(2)}`;
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? 'FREE' : `R${shipping.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `R${total.toFixed(2)}`;
+
+            const discountRow = document.getElementById('discount-row');
+            if (discount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('discount-label').textContent = `Discount (${activePromo.code})`;
+                document.getElementById('cart-discount').textContent = `-R${discount.toFixed(2)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            // Free shipping bar progress
+            const pct = Math.min(100, (subtotal / 1200) * 100);
+            const bar = document.getElementById('free-shipping-bar');
+            const shipText = document.getElementById('free-shipping-text');
+            if (bar) bar.style.width = `${pct}%`;
+            if (shipText) {
+                if (qualifiesFreeShip && subtotal > 0) {
+                    shipText.textContent = '🇿🇦 UNLOCKED: FREE Courier Guy Delivery!';
+                } else {
+                    const remaining = Math.max(0, 1200 - subtotal);
+                    shipText.textContent = `Add R${remaining} more for FREE Courier Guy delivery!`;
+                }
+            }
+        }
+
+        // ==========================================
+        // 5. DIRECT ORDER REQUEST MODAL
+        // ==========================================
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+            toggleCart(false);
+            updateCheckoutTotals();
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function updateCheckoutTotals() {
+            const { total } = calculateTotals(99);
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('chk-summary-count').textContent = `${totalItems} item${totalItems === 1 ? '' : 's'}`;
+            document.getElementById('chk-final-total').textContent = `R${total.toFixed(2)}`;
+        }
+
+        function processPayment() {
+            const name = document.getElementById('chk-name').value.trim();
+            const email = document.getElementById('chk-email').value.trim();
+            const phone = document.getElementById('chk-phone').value.trim();
+            const address = document.getElementById('chk-address').value.trim();
+            const errBox = document.getElementById('chk-error');
+
+            if (!name || !email || !phone || !address) {
+                errBox.textContent = 'Please fill in your name, WhatsApp/cellphone, email, and delivery address.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+
+            const { total } = calculateTotals(99);
+            const orderRef = 'NOID-' + Math.floor(100000 + Math.random() * 900000);
+
+            const body = document.getElementById('checkout-body');
+            body.innerHTML = `
+                <div class="text-center py-6 space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-zaGreen text-white border-2 border-noidBlack flex items-center justify-center text-3xl font-bold">
+                        ✓
+                    </div>
+                    <span class="font-mono text-xs font-bold uppercase bg-noidYellow px-3 py-1 rounded border border-noidBlack">
+                        ORDER RESERVED • ${orderRef}
+                    </span>
+                    <h4 class="font-display text-2xl sm:text-3xl uppercase">Siyabonga / Inkomu, ${name}!</h4>
+                    <p class="font-mono text-xs text-neutral-600 max-w-md mx-auto">
+                        Your order for <strong>R${total.toFixed(2)} ZAR</strong> is logged. Our team will reach out via WhatsApp (<strong>${phone}</strong>) or email to confirm dispatch.
+                    </p>
+                    <div class="bg-noidOffWhite border-2 border-noidBlack rounded-2xl p-4 text-left font-mono text-xs space-y-1.5 max-w-md mx-auto">
+                        <p><strong>Reference:</strong> ${orderRef}</p>
+                        <p><strong>Email:</strong> ${email}</p>
+                        <p><strong>Delivery:</strong> ${address}</p>
+                    </div>
+                    <button onclick="location.reload()" class="bg-noidBlack text-noidYellow font-display text-sm uppercase px-6 py-3.5 rounded-xl border-2 border-noidBlack shadow-brutal-sm">
+                        Continue Browsing
+                    </button>
+                </div>
+            `;
+
+            cart = [];
+            saveCartSafe();
+            updateCartUI();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        // Escape-key modal closing
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                toggleSidebarMenu(false);
+                toggleCart(false);
+                closeQuickViewModal();
+                closeSizeGuideModal();
+                closeCheckoutModal();
+            }
+        });
+
+        // ==========================================
+        // 6. INITIALIZATION
+        // ==========================================
+        function initStorefront() {
+            loadCartSafe();
+            renderProducts();
+            updateCartUI();
+            buildDynamicTvSlides();
+            initAntennaDrag();
+            setTvChannel(0);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initStorefront);
+        } else {
+            initStorefront();
+        }
+    </script>
+</body>
+</html>
